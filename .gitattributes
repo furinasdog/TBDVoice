@@ -4,3 +4,4 @@
 *.svg text eol=lf
 *.ps1 text eol=lf
 tbdvoicegui/src/TBDVoice.RoleStudio/Licenses/** -whitespace
+tbdvoicegui/licenses/** -whitespace

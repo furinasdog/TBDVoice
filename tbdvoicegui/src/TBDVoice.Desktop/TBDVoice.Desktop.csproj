@@ -14,6 +14,8 @@
     <PackageReference Include="NAudio" Version="2.2.1" />
     <Content Include="Assets/Lucide/LICENSE;Assets/Lucide/manifest.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../../LICENSE;../../../NOTICE" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../licenses/**/*" Link="Licenses/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../TBDVoice.RoleStudio/Licenses/**/*" Link="Licenses/Dependencies/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../roles/**/*" Exclude="../../roles/**/frames/**/*" Link="roles/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- CPU and GPU packages use the same DLL basename/version; a newer old file must not survive publish. -->

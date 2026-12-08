@@ -12,6 +12,13 @@ public partial class App : Application
     {
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        if (e.Args.FirstOrDefault() is "--verify-release" or "--verify-release-cuda")
+        {
+            var path = Path.GetFullPath(e.Args[1]); Directory.CreateDirectory(path);
+            try { await ReleaseChecks.RunAsync(path, e.Args[0] == "--verify-release-cuda", e.Args.Length > 2 ? e.Args[2] : null); Shutdown(0); }
+            catch (Exception ex) { File.WriteAllText(Path.Combine(path, "release-checks.txt"), ex.ToString()); Shutdown(1); }
+            return;
+        }
         if (e.Args.FirstOrDefault() == "--verify-ui")
         {
             var directory = Path.GetFullPath(e.Args[1]); Directory.CreateDirectory(directory);
