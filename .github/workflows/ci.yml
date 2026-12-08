@@ -18,7 +18,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install audio system library
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2
+        run: sudo apt-get update && sudo apt-get install -y libportaudio2 pulseaudio
+      - name: Start isolated virtual audio backend
+        run: |
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=ci
       - name: Install package and development tools
         run: python -m pip install -e ".[dev]"
       - name: Audit public source tree
