@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TBDVoice.Core/TBDVoice.Core.csproj" />
+    <Project Path="src/TBDVoice.RolePackages/TBDVoice.RolePackages.csproj" />
+    <Project Path="src/TBDVoice.RoleStudio/TBDVoice.RoleStudio.csproj" />
+    <Project Path="src/TBDVoice.Desktop/TBDVoice.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TBDVoice.Tests/TBDVoice.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget><Version>0.1.1</Version><Product>TBDVoice Role Studio</Product>
+    <ApplicationManifest>../TBDVoice.Desktop/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TBDVoice.RolePackages/TBDVoice.RolePackages.csproj" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="Markdig" Version="1.6.0" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <Content Include="Licenses/**/*;README.md;THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../../../LICENSE;../../../NOTICE" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Compile Include="../TBDVoice.Desktop/Controls/Icon.cs" Link="Controls/Icon.cs" />
+    <Compile Include="../TBDVoice.Desktop/Controls/Motion.cs" Link="Controls/Motion.cs" />
+    <Page Include="../TBDVoice.Desktop/Themes/Icons.xaml" Link="Themes/Icons.xaml" />
+    <Page Include="../TBDVoice.Desktop/Themes/Controls.xaml" Link="Themes/Controls.xaml" />
+    <Content Include="../TBDVoice.Desktop/Assets/Lucide/LICENSE;../TBDVoice.Desktop/Assets/Lucide/manifest.json" Link="Licenses/Lucide/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

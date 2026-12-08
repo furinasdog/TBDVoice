@@ -1,0 +1,16 @@
+TBDVoice
+Copyright (C) 2026 furinasdog and contributors
+
+Original project code and documentation are licensed under
+GNU General Public License version 3 or, at your option, any later version
+(SPDX-License-Identifier: GPL-3.0-or-later). See LICENSE for the full text.
+
+This notice does not change the licenses of third-party dependencies,
+vendored icons or their license files. See THIRD_PARTY_NOTICES.md and
+tbdvoicegui/src/TBDVoice.RoleStudio/THIRD_PARTY_NOTICES.md.
+
+Character names, game settings and trademarks belong to their respective
+owners. Descriptive role templates do not grant rights in those characters.
+Game reference recordings, downloaded model weights, CUDA/Visual C++
+runtime binaries, local credentials and personal data are not included
+in this source repository.

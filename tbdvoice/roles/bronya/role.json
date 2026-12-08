@@ -1,0 +1,19 @@
+{
+  "name": "Bronya",
+  "prompt": "prompt.md",
+  "promptTemplate": "jinja2",
+  "hotwords": [
+    "布洛妮娅",
+    "希儿",
+    "芽衣",
+    "重装小兔",
+    "吼姆",
+    "阿拉哈托",
+    "圣芙蕾雅",
+    "福斯湾",
+    "圣方丹",
+    "琪亚娜"
+  ],
+  "formatVersion": 2,
+  "id": "bronya"
+}

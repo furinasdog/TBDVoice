@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tbdvoice"
+version = "0.2.0"
+description = "Local speech recognition and streaming AI dialogue"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1,<9",
+    "httpx>=0.28,<1",
+    "jinja2>=3.1.6,<4",
+    "numpy>=1.26,<3",
+    "regex>=2024.11.6",
+    "sherpa-onnx>=2.0.3,<3",
+    "sounddevice>=0.5.1,<1",
+    "tqdm>=4.67,<5",
+    "websockets>=15,<17",
+]
+
+[project.scripts]
+tbdvoice = "tbdvoice.cli:main"
+
+[project.urls]
+Repository = "https://github.com/furinasdog/TBDVoice"
+Issues = "https://github.com/furinasdog/TBDVoice/issues"
+
+[project.optional-dependencies]
+dev = ["ruff==0.16.9"]
+asr = [
+    "funasr==1.4.16",
+    "transformers==5.16.1",
+    "torch==2.11.*",
+    "torchaudio==2.11.*",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tbdvoice", "tbdvoice.*"]
+
+[tool.setuptools.package-data]
+"tbdvoice.roles" = ["bronya/*.json", "bronya/*.md"]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = [".conda", ".tbdvoice"]
+
+[tool.ruff.lint]
+extend-select = ["I"]

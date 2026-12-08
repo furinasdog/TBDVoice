@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install audio system library
+        run: sudo apt-get update && sudo apt-get install -y libportaudio2
+      - name: Install package and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Audit public source tree
+        run: python tools/check_public_files.py
+      - name: Lint
+        run: ruff check tbdvoice tests tools
+      - name: CLI tests
+        run: python -m unittest discover -s tests
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore pinned dependencies
+        run: dotnet restore tbdvoicegui/TBDVoice.slnx --locked-mode
+      - name: Build desktop clients
+        run: dotnet build tbdvoicegui/TBDVoice.slnx -c Release --no-restore
+      - name: Role, cloud protocol and streaming state checks
+        run: dotnet run --project tbdvoicegui/tests/TBDVoice.Tests -c Release --no-build -- tbdvoicegui --without-models
+      - name: Role Studio functional and offscreen UI checks
+        run: dotnet run --project tbdvoicegui/src/TBDVoice.RoleStudio -c Release --no-build -- --verify tbdvoicegui/artifacts/studio-checks

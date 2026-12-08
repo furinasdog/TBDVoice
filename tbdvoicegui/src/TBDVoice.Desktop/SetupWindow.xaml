@@ -1,0 +1,27 @@
+<Window x:Class="TBDVoice.Desktop.SetupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:TBDVoice.Desktop.Controls" Style="{StaticResource {x:Type Window}}" Title="TBDVoice · 设置" Width="700" Height="820" MinWidth="590" MinHeight="580" WindowStartupLocation="CenterOwner">
+  <Grid Margin="32,24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,20"><TextBlock x:Name="Heading" Text="连接百炼" FontSize="27" FontWeight="SemiBold"/><TextBlock x:Name="Subtitle" Text="先设置服务，再选择与你对话的角色。" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/></StackPanel>
+    <ScrollViewer Grid.Row="1" x:Name="SettingsScroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,12,0">
+      <TextBlock Text="API Key"/><PasswordBox x:Name="KeyInput" AutomationProperties.Name="百炼 API Key"/>
+      <TextBlock Text="业务空间接口地址"/><TextBox x:Name="UrlInput" AutomationProperties.Name="业务空间接口地址"/>
+      <TextBlock Text="例如 https://空间ID.cn-beijing.maas.aliyuncs.com；可直接粘贴 /compatible-mode/v1 地址。" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,-8,0,18"/>
+      <TextBlock Text="业务空间 ID（按需填写）"/><TextBox x:Name="WorkspaceInput" AutomationProperties.Name="业务空间 ID"/>
+      <DockPanel LastChildFill="True"><Button x:Name="CheckButton" DockPanel.Dock="Left" Click="CheckConnection" AutomationProperties.Name="测试连接"><StackPanel Orientation="Horizontal"><ui:Icon Kind="plug-zap" Margin="0,0,8,0"/><TextBlock Text="测试连接"/></StackPanel></Button><TextBlock x:Name="ConnectionStatus" VerticalAlignment="Center" Margin="10,0" AutomationProperties.LiveSetting="Polite"/></DockPanel>
+      <Expander x:Name="ModelsExpander" Header="模型与语音" Margin="0,20,0,12"><StackPanel Margin="0,16,0,0">
+        <TextBlock Text="对话模型"/><TextBox x:Name="ChatModelInput"/>
+        <TextBlock Text="语音合成模型"/><ComboBox x:Name="TtsModelInput" AutomationProperties.Name="语音合成模型"/>
+        <TextBlock Text="备用音色"/><TextBox x:Name="VoiceInput" AutomationProperties.Name="备用音色"/>
+        <TextBlock Text="本地语音识别模型目录"/>
+        <DockPanel><Button DockPanel.Dock="Right" Click="BrowseModels" AutomationProperties.Name="浏览模型目录"><StackPanel Orientation="Horizontal"><ui:Icon Kind="folder-open" Margin="0,0,8,0"/><TextBlock Text="浏览"/></StackPanel></Button><TextBox x:Name="ModelsInput" VerticalAlignment="Center" Margin="0,6,0,6" AutomationProperties.Name="本地语音识别模型目录"/></DockPanel>
+        <TextBlock Text="识别加速" Margin="0,10,0,0"/><ComboBox x:Name="AsrExecutionInput" DisplayMemberPath="Name" SelectedValuePath="Mode" AutomationProperties.Name="识别加速"/>
+        <TextBlock Text="自动优先使用 CUDA，不可用时回退 CPU。选择 CUDA 时，初始化失败会提示原因。" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,-8,0,18"/>
+        <TextBlock Text="麦克风"/><ComboBox x:Name="MicInput" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+        <TextBlock Text="扬声器"/><ComboBox x:Name="SpeakerInput" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+        <CheckBox x:Name="SpeakInput" Content="朗读角色回复"/>
+        <TextBlock Text="开启语音输入后可随时插话，建议使用耳机。" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,0,0,12"/>
+      </StackPanel></Expander>
+      <TextBlock Text="密钥使用 Windows 账户加密保存在本机。开启朗读后，角色参考音频会自动上传并创建音色，之后直接复用；没有参考音频时使用备用音色。" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,10,0,12"/>
+    </StackPanel></ScrollViewer>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0"><Button Content="取消" IsCancel="True"/><Button x:Name="SaveButton" Style="{StaticResource Primary}" Click="Save"><StackPanel Orientation="Horizontal"><ui:Icon x:Name="SaveIcon" Kind="arrow-right" Margin="0,0,8,0"/><TextBlock x:Name="SaveLabel" Text="选择角色"/></StackPanel></Button></StackPanel>
+  </Grid>
+</Window>

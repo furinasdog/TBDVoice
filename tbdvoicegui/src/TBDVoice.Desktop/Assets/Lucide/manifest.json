@@ -1,0 +1,22 @@
+{
+  "icons": [
+    "message-square-plus",
+    "users-round",
+    "audio-lines",
+    "settings-2",
+    "mic",
+    "mic-off",
+    "square",
+    "send",
+    "folder-open",
+    "plug-zap",
+    "arrow-right",
+    "check",
+    "x",
+    "download",
+    "upload",
+    "messages-square"
+  ],
+  "commit": "2f44fd7ca3943a86f73de4416ab316c8261eb232",
+  "repository": "https://github.com/lucide-icons/lucide"
+}

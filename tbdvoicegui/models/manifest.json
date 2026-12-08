@@ -1,0 +1,12 @@
+{
+  "formatVersion": 1,
+  "files": [
+    { "path": "encoder_adaptor.int8.onnx", "sha256": "f36dea2e30fbc33b5db1d7a7265cc976c5e5586c77b042d5adb1ad27c72db422", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30/resolve/6f16bd378457e13f36ccf3910df9017f96c346fb/encoder_adaptor.int8.onnx" },
+    { "path": "embedding.int8.onnx", "sha256": "95e61cd0c9c3b9543339a4cf973c95c116815e745ccc1e0285cbd81f76d18644", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30/resolve/6f16bd378457e13f36ccf3910df9017f96c346fb/embedding.int8.onnx" },
+    { "path": "llm.int8.onnx", "sha256": "dfbf9aa3be41bccc257587f151e15c63fbe1b549f2b517f5ccd5bdce3bf4322a", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30/resolve/6f16bd378457e13f36ccf3910df9017f96c346fb/llm.int8.onnx" },
+    { "path": "Qwen3-0.6B/tokenizer.json", "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-funasr-nano-int8-2025-12-30/resolve/6f16bd378457e13f36ccf3910df9017f96c346fb/Qwen3-0.6B/tokenizer.json" },
+    { "path": "silero_vad.onnx", "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx" },
+    { "path": "llm.fp16.onnx", "profile": "cuda", "buildOnly": true, "sha256": "2bb5d74cc735a5f1b23163203b5b9528bfac4285ebb89e2f38db7d1fdb30bb2c", "url": "https://huggingface.co/csukuangfj/sherpa-onnx-funasr-nano-fp16-2025-12-30/resolve/6674f96e8553f5e33c09997b551dc563d817bc02/llm.fp16.onnx" },
+    { "path": "llm.cuda.onnx", "profile": "cuda", "sha256": "49e4ea7cb2ddf0ce2181b8b7f1053bbab9cbc040154e76cfea13a27ff4de8146", "generatedFrom": "llm.fp16.onnx", "sourceSha256": "2bb5d74cc735a5f1b23163203b5b9528bfac4285ebb89e2f38db7d1fdb30bb2c", "builder": "tools/Prepare-CudaModel.py", "compute": "float32", "weightStorage": "float16", "cache": "resident_delta", "tokenSelection": "gpu_argmax_first" }
+  ]
+}

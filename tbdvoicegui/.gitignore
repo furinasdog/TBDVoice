@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.work/
+artifacts/
+models/*.onnx
+models/Qwen3-0.6B/
+native/cuda/
+native/vcruntime/
+.role-migration/
+onnxruntime_profile__*.json
+onnxruntime_profile__*.json.gz
+*.user
